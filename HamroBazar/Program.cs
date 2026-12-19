@@ -54,6 +54,15 @@ namespace HamroBazar
 
             // Authorization
             builder.Services.AddAuthorization();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowReactApp", policy =>
+                {
+                    policy.WithOrigins("http://localhost:5173")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
 
             // Controllers
             builder.Services.AddControllers();
@@ -88,7 +97,7 @@ namespace HamroBazar
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
+            app.UseCors("AllowReactApp");
             app.UseHttpsRedirection();
 
             // Authentication and Authorization Middleware
